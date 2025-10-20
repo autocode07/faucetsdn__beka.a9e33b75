@@ -31,11 +31,7 @@ class Beka(object):
             self.bgp_port = DEFAULT_BGP_PORT
 
     def add_neighbor(self, connect_mode, peer_ip, peer_as):
-        if connect_mode != "passive":
-            raise ValueError("Only passive BGP supported")
-        if peer_ip in self.peers:
-            raise ValueError("Peer already added: %s %d" % (peer_ip, peer_as))
-
+        """TODO: Implement this function"""
         self.peers[peer_ip] = {
             "peer_ip": peer_ip,
             "peer_as": peer_as
