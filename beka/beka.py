@@ -69,29 +69,6 @@ class Beka(object):
         self.stream_server = StreamServer((self.local_address, self.bgp_port), self.handle)
         self.stream_server.serve_forever()
 
-    def handle(self, socket, address):
-        peer_ip = address[0]
-        if peer_ip not in self.peers:
-            if self.error_handler:
-                self.error_handler("Rejecting connection from %s:%d" % address)
-            socket.close()
-            return
-        peer = self.peers[peer_ip]
-        state_machine = StateMachine(
-            local_as=self.local_as,
-            peer_as=peer["peer_as"],
-            router_id=self.router_id,
-            local_address=self.local_address,
-            neighbor=peer["peer_ip"]
-        )
-        state_machine.routes_to_advertise = copy(self.routes_to_advertise)
-        peering = Peering(state_machine, address, socket, self.route_handler, error_handler=self.error_handler)
-        self.peerings.append(peering)
-        self.peer_up_handler(peer_ip, peer["peer_as"])
-        peering.run()
-        self.peer_down_handler(peer_ip, peer["peer_as"])
-        self.peerings.remove(peering)
-
     def shutdown(self):
         if self.stream_server:
             self.stream_server.stop()
