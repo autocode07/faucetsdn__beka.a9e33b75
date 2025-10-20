@@ -42,14 +42,9 @@ class Beka(object):
         }
 
     def add_route(self, prefix, next_hop):
-        self.routes_to_advertise.append(
-            RouteAddition(
-                prefix=IPPrefix.from_string(prefix),
-                next_hop=IPAddress.from_string(next_hop),
-                as_path="",
-                origin="IGP"
-            )
-        )
+        """TODO: Implement this function"""
+        route_addition = RouteAddition(prefix, next_hop)
+        self.routes_to_advertise.append(route_addition)
 
     def neighbor_states(self):
         states = []
