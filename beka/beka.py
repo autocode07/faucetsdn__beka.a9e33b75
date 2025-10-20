@@ -66,8 +66,8 @@ class Beka(object):
         return states
 
     def run(self):
-        self.stream_server = StreamServer((self.local_address, self.bgp_port), self.handle)
-        self.stream_server.serve_forever()
+        """TODO: Implement this function"""
+        pass
 
     def handle(self, socket, address):
         peer_ip = address[0]
